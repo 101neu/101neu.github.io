@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>通過シナリオ・所持ルルブ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f6f3ec; --surface:#fffdf8; --surface-alt:#efe9db; --border:#ddd6c4;
@@ -18,30 +21,31 @@
   }
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 .wrap{max-width:720px;margin:0 auto;padding:16px 16px 56px}
 .tabs{display:flex;gap:6px;margin-bottom:20px}
 .tab{flex:1;padding:9px 2px;text-align:center;border-radius:10px;background:var(--surface);border:1px solid var(--border);color:var(--dim);font-size:13px;cursor:pointer;white-space:nowrap}
 .tab.active{background:var(--gold);border-color:var(--gold);color:var(--gold-text);font-weight:700}
 .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.head h2{font-size:19px;margin:0;font-weight:700}
+.head h2{font-family:"Kaisei Decol","Hiragino Mincho ProN",serif;font-size:19px;margin:0;font-weight:700}
 .head .total{font-size:12.5px;color:var(--dim)}
 .search{margin-left:auto;flex:1;min-width:160px;max-width:100%;position:relative}
 @media (min-width:640px){.search{max-width:288px}}
-.search input{width:100%;height:40px;padding:0 34px 0 34px;font-size:14px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;outline:none}
+.search input{width:100%;height:40px;padding:0 34px 0 34px;font-size:14px;font-family:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;outline:none}
 .search input:focus{border-color:var(--gold)}
-.search .mag{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:14px;pointer-events:none}
+.search .mag{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--dim);display:flex;pointer-events:none}
 .search .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:none;border-radius:50%;background:transparent;color:var(--dim);font-size:15px;cursor:pointer;display:none}
 .frow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
-select.sys{height:40px;flex:1 1 144px;max-width:100%;padding:0 32px 0 12px;font-size:14px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236f6a5e' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+select.sys{height:40px;flex:1 1 144px;max-width:100%;padding:0 32px 0 12px;font-size:14px;font-family:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236f6a5e' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 @media (min-width:640px){select.sys{flex:0 0 176px}}
 .chipset{display:flex;flex-wrap:wrap;gap:8px}
-.fchip{height:32px;padding:0 14px;border-radius:999px;border:1px solid transparent;font-size:13px;font-weight:700;cursor:pointer}
+.fchip{height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+.fchip.active{background:var(--cbg);color:var(--cfg);border-color:transparent}
 ul.card{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid transparent;border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
 ul.card li.row{padding:10px 16px}
 ul.card li.row + li.row{border-top:1px solid var(--border)}
 .tline{display:flex;align-items:flex-start;gap:6px}
-.title{flex:1;font-size:16px;font-weight:700;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title{flex:1;font-family:"Kaisei Decol","Hiragino Mincho ProN",serif;font-size:16px;font-weight:700;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .title.open{white-space:normal}
 .title a{color:var(--text);text-decoration:none}
 @media (hover:hover){.title a:hover{text-decoration:underline}}
@@ -63,13 +67,10 @@ ul.card li.row + li.row{border-top:1px solid var(--border)}
 .st-pass{--cbg:#d8c491;--cfg:#2a2113;background:var(--cbg);color:var(--cfg)}
 .st-want{--cbg:hsl(218,28%,33%);--cfg:hsl(218,45%,86%);background:var(--cbg);color:var(--cfg)}
 .cat{background:var(--surface-alt);color:var(--text)}
-.fchip{background:var(--surface);color:var(--text);border-color:var(--border)}
-.fchip.active{background:var(--cbg);color:var(--cfg);border-color:transparent}
 .fchip.stf-pass{--cbg:#d8c491;--cfg:#2a2113}
 .fchip.stf-want{--cbg:hsl(218,28%,33%);--cfg:hsl(218,45%,86%)}
 .fchip.stf-all{--cbg:var(--gold);--cfg:var(--gold-text)}
 .hidden{display:none}
-
 </style>
 </head>
 <body>
@@ -79,7 +80,7 @@ ul.card li.row + li.row{border-top:1px solid var(--border)}
 <div class="tab" id="tab-rulebooks">公開用ルルブ</div>
 </div>
 <div id="panel-scenarios">
-<div class="head"><h2>公開用シナリオ</h2><span class="total">全52件</span>
+<div class="head"><h2>公開用シナリオ</h2><span class="total">全54件</span>
 <div class="search"><span class="mag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></span><input id="q" type="text" placeholder="検索"><button class="clear" id="qclear" aria-label="クリア">×</button></div>
 </div>
 <div class="frow">
@@ -299,6 +300,14 @@ ul.card li.row + li.row{border-top:1px solid var(--border)}
 <div class="tline"><span class="title"><a href="https://hiroyuuuu.booth.pm/items/8160351" target="_blank" rel="noreferrer">その鉄のガラクタいわく</a></span><button class="expand" aria-label="全文表示">▽</button></div>
 <div class="sline"><span class="author">作：イバラユーギ×ひろゆ～プロジェクト</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-want">行きたい</span></span></div>
 </li>
+<li class="row" data-status="行きたい" data-system="マダミス" data-search="神隠し邸の四姉妹 グループsne マダミス">
+<div class="tline"><span class="title"><a href="https://groupsne.booth.pm/items/7082425" target="_blank" rel="noreferrer">神隠し邸の四姉妹</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：グループSNE</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-want">行きたい</span></span></div>
+</li>
+<li class="row" data-status="行きたい" data-system="マダミス" data-search="絶対儲かるn重密室 グループsne マダミス">
+<div class="tline"><span class="title"><a href="https://groupsne.booth.pm/items/7969449" target="_blank" rel="noreferrer">絶対儲かるN重密室</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：グループSNE</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-want">行きたい</span></span></div>
+</li>
 </ul>
 </div>
 <div id="panel-rulebooks" class="hidden">
@@ -311,67 +320,67 @@ ul.card li.row + li.row{border-top:1px solid var(--border)}
 <ul class="card" id="list-rulebooks">
 <li class="row" data-system="CoC6">
 <div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g301401001110/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG ルールブック（第6版）</a></span><button class="expand" aria-label="全文表示">▽</button></div>
-<div class="sline"><span class="author">CoC6</span><span class="chips"><span class="chip cat">ルールブック</span></span></div>
+<div class="sline"><span class="author"></span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip cat">ルールブック</span></span></div>
 </li>
 <li class="row" data-system="CoC6">
 <div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g200906000348/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG クトゥルフ2010</a></span><button class="expand" aria-label="全文表示">▽</button></div>
-<div class="sline"><span class="author">CoC6</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+<div class="sline"><span class="author"></span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip cat">サプリメント</span></span></div>
 </li>
 <li class="row" data-system="CoC6">
 <div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g301506000920/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG クトゥルフ2015</a></span><button class="expand" aria-label="全文表示">▽</button></div>
-<div class="sline"><span class="author">CoC6</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+<div class="sline"><span class="author"></span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip cat">サプリメント</span></span></div>
 </li>
 <li class="row" data-system="CoC6">
 <div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g321606000574/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG クトゥルフ神話怪物図鑑</a></span><button class="expand" aria-label="全文表示">▽</button></div>
-<div class="sline"><span class="author">CoC6</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+<div class="sline"><span class="author"></span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip cat">サプリメント</span></span></div>
 </li>
 <li class="row" data-system="CoC6">
 <div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g301404001243/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG マレウス・モンストロルム</a></span><button class="expand" aria-label="全文表示">▽</button></div>
-<div class="sline"><span class="author">CoC6</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+<div class="sline"><span class="author"></span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip cat">サプリメント</span></span></div>
 </li>
 <li class="row" data-system="CoC6">
 <div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g201208000197/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG クトゥルフカルト・ナウ</a></span><button class="expand" aria-label="全文表示">▽</button></div>
-<div class="sline"><span class="author">CoC6</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+<div class="sline"><span class="author"></span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip cat">サプリメント</span></span></div>
 </li>
 <li class="row" data-system="SW2.5">
 <div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g321803001658/" target="_blank" rel="noreferrer">ソード・ワールド2.5 ルールブックIII</a></span><button class="expand" aria-label="全文表示">▽</button></div>
-<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">ルールブック</span></span></div>
+<div class="sline"><span class="author"></span><span class="chips"><span class="chip sys-sw">SW2.5</span><span class="chip cat">ルールブック</span></span></div>
 </li>
 <li class="row" data-system="SW2.5">
 <div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g322106000759/" target="_blank" rel="noreferrer">SW2.5サプリメント メイガスアーツ</a></span><button class="expand" aria-label="全文表示">▽</button></div>
-<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+<div class="sline"><span class="author"></span><span class="chips"><span class="chip sys-sw">SW2.5</span><span class="chip cat">サプリメント</span></span></div>
 </li>
 <li class="row" data-system="SW2.5">
 <div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g322206000405/" target="_blank" rel="noreferrer">SW2.5サプリメント バトルマスタリー</a></span><button class="expand" aria-label="全文表示">▽</button></div>
-<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+<div class="sline"><span class="author"></span><span class="chips"><span class="chip sys-sw">SW2.5</span><span class="chip cat">サプリメント</span></span></div>
 </li>
 <li class="row" data-system="SW2.5">
 <div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g322306001266/" target="_blank" rel="noreferrer">SW2.5サプリメント ラクシアライフ</a></span><button class="expand" aria-label="全文表示">▽</button></div>
-<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+<div class="sline"><span class="author"></span><span class="chips"><span class="chip sys-sw">SW2.5</span><span class="chip cat">サプリメント</span></span></div>
 </li>
 <li class="row" data-system="SW2.5">
 <div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g322503000881/" target="_blank" rel="noreferrer">SW2.5スタートガイド 盗掘の谷ソラーグ</a></span><button class="expand" aria-label="全文表示">▽</button></div>
-<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">スタートガイド</span></span></div>
+<div class="sline"><span class="author"></span><span class="chips"><span class="chip sys-sw">SW2.5</span><span class="chip cat">スタートガイド</span></span></div>
 </li>
 <li class="row" data-system="SW2.5">
 <div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g322303001923/" target="_blank" rel="noreferrer">SW2.5サプリメント アーケインレリック</a></span><button class="expand" aria-label="全文表示">▽</button></div>
-<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+<div class="sline"><span class="author"></span><span class="chips"><span class="chip sys-sw">SW2.5</span><span class="chip cat">サプリメント</span></span></div>
 </li>
 <li class="row" data-system="その他">
 <div class="tline"><span class="title"><a href="https://shop.yellowsubmarine.co.jp/products/detail/85372" target="_blank" rel="noreferrer">Cyberpunk R.E.D.</a></span><button class="expand" aria-label="全文表示">▽</button></div>
-<div class="sline"><span class="author">その他</span><span class="chips"><span class="chip cat">ルールブック</span></span></div>
+<div class="sline"><span class="author"></span><span class="chips"><span class="chip sys-other">その他</span><span class="chip cat">ルールブック</span></span></div>
 </li>
 <li class="row" data-system="SW2.5">
 <div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g321906000805/" target="_blank" rel="noreferrer">SW2.5サプリメント エピックトレジャリー</a></span><button class="expand" aria-label="全文表示">▽</button></div>
-<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+<div class="sline"><span class="author"></span><span class="chips"><span class="chip sys-sw">SW2.5</span><span class="chip cat">サプリメント</span></span></div>
 </li>
 <li class="row" data-system="SW2.5">
 <div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g321803001657/" target="_blank" rel="noreferrer">ソード・ワールド2.5 ルールブックII</a></span><button class="expand" aria-label="全文表示">▽</button></div>
-<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">ルールブック</span></span></div>
+<div class="sline"><span class="author"></span><span class="chips"><span class="chip sys-sw">SW2.5</span><span class="chip cat">ルールブック</span></span></div>
 </li>
 <li class="row" data-system="SW2.5">
 <div class="tline"><span class="title"><a href="https://www.kadokawa.co.jp/product/321803001653/" target="_blank" rel="noreferrer">ソード・ワールド2.5 ルールブックI</a></span><button class="expand" aria-label="全文表示">▽</button></div>
-<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">ルールブック</span></span></div>
+<div class="sline"><span class="author"></span><span class="chips"><span class="chip sys-sw">SW2.5</span><span class="chip cat">ルールブック</span></span></div>
 </li>
 </ul>
 </div>
