@@ -71,6 +71,11 @@ ul.card li.row + li.row{border-top:1px solid var(--border)}
 .fchip.stf-want{--cbg:hsl(218,28%,33%);--cfg:hsl(218,45%,86%)}
 .fchip.stf-all{--cbg:var(--gold);--cfg:var(--gold-text)}
 .hidden{display:none}
+.memo-sec h3{font-family:"Kaisei Decol","Hiragino Mincho ProN",serif;font-size:15px;margin:0 0 6px;font-weight:700}
+.memo-sec p{margin:0 0 4px;font-size:14px;line-height:1.7}
+.memo-sec p:last-child{margin-bottom:0}
+ul.card li.memo-sec{padding:12px 16px}
+ul.card li.memo-sec + li.memo-sec{border-top:1px solid var(--border)}
 </style>
 </head>
 <body>
@@ -78,9 +83,10 @@ ul.card li.row + li.row{border-top:1px solid var(--border)}
 <div class="tabs">
 <div class="tab active" id="tab-scenarios">公開用シナリオ</div>
 <div class="tab" id="tab-rulebooks">公開用ルルブ</div>
+<div class="tab" id="tab-memo">公開用メモ</div>
 </div>
 <div id="panel-scenarios">
-<div class="head"><h2>公開用シナリオ</h2><span class="total">全58件</span>
+<div class="head"><h2>公開用シナリオ</h2><span class="total">全60件</span>
 <div class="search"><span class="mag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></span><input id="q" type="text" placeholder="検索"><button class="clear" id="qclear" aria-label="クリア">×</button></div>
 </div>
 <div class="frow">
@@ -179,6 +185,10 @@ ul.card li.row + li.row{border-top:1px solid var(--border)}
 <li class="row" data-status="通過" data-system="マダミス" data-search="天使のエルと時計じかけの国 とりえもすたぶ マダミス">
 <div class="tline"><span class="title"><a href="https://booth.pm/ja/items/3267475" target="_blank" rel="noreferrer">天使のエルと時計じかけの国</a></span><button class="expand" aria-label="全文表示">▽</button></div>
 <div class="sline"><span class="author">作：とりえもすたぶ</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="空論殺-fake murder mystery- 土偶のマダミ屋 マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/2740690" target="_blank" rel="noreferrer">空論殺-Fake Murder Mystery-</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：土偶のマダミ屋</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
 </li>
 <li class="row" data-status="通過" data-system="マダミス" data-search="河辺の夜の夢 グループsne マダミス">
 <div class="tline"><span class="title"><a href="https://www.yodobashi.com/product/100000001005670188/" target="_blank" rel="noreferrer">河辺の夜の夢</a></span><button class="expand" aria-label="全文表示">▽</button></div>
@@ -324,6 +334,10 @@ ul.card li.row + li.row{border-top:1px solid var(--border)}
 <div class="tline"><span class="title"><a href="https://booth.pm/ja/items/5072172" target="_blank" rel="noreferrer">狂気山脈 頂上戦争</a></span><button class="expand" aria-label="全文表示">▽</button></div>
 <div class="sline"><span class="author">作：FORESTLIMIT Shop</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-want">行きたい</span></span></div>
 </li>
+<li class="row" data-status="行きたい" data-system="CoC6" data-search="海も枯れるまで ねこずし卓 coc6">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/1712065" target="_blank" rel="noreferrer">海も枯れるまで</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：ねこずし卓</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-want">行きたい</span></span></div>
+</li>
 </ul>
 </div>
 <div id="panel-rulebooks" class="hidden">
@@ -400,12 +414,31 @@ ul.card li.row + li.row{border-top:1px solid var(--border)}
 </li>
 </ul>
 </div>
+<div id="panel-memo" class="hidden">
+<div class="head"><h2>公開用メモ</h2></div>
+<ul class="card">
+<li class="memo-sec"><h3>このページについて</h3>
+<p>通過したシナリオと、所持しているルールブックの一覧を公開しています。</p>
+<p>キャラクターシートや感想はネタバレを含むことがあるため、ここには公開していません。</p></li>
+<li class="memo-sec"><h3>好き</h3>
+<p>・秘匿HOのあるシナリオ、HOで役割が決まるもの</p>
+<p>・館・島・村など閉塞感があるもの</p>
+<p>・エログロ含めてR-18</p></li>
+<li class="memo-sec"><h3>苦手</h3>
+<p>いまのところ大きな苦手は少なめです（随時更新します）</p></li>
+<li class="memo-sec"><h3>プレイスタイル</h3>
+<p>・ボイス</p>
+<p>・半テキスト(感情移入しやすくてめっちゃ楽しかったので)</p></li>
+</ul>
+</div>
 </div>
 <script>
-const ts=document.getElementById('tab-scenarios'),tr=document.getElementById('tab-rulebooks');
-const ps=document.getElementById('panel-scenarios'),pr=document.getElementById('panel-rulebooks');
-ts.onclick=()=>{ts.classList.add('active');tr.classList.remove('active');ps.classList.remove('hidden');pr.classList.add('hidden');refreshExpand()};
-tr.onclick=()=>{tr.classList.add('active');ts.classList.remove('active');pr.classList.remove('hidden');ps.classList.add('hidden');refreshExpand()};
+const ts=document.getElementById('tab-scenarios'),tr=document.getElementById('tab-rulebooks'),tm=document.getElementById('tab-memo');
+const ps=document.getElementById('panel-scenarios'),pr=document.getElementById('panel-rulebooks'),pm=document.getElementById('panel-memo');
+function show(tab,panel){[ts,tr,tm].forEach(t=>t.classList.toggle('active',t===tab));[ps,pr,pm].forEach(p=>p.classList.toggle('hidden',p!==panel));refreshExpand()}
+ts.onclick=()=>show(ts,ps);
+tr.onclick=()=>show(tr,pr);
+tm.onclick=()=>show(tm,pm);
 let curStatus='通過';
 const q=document.getElementById('q'), qc=document.getElementById('qclear');
 function applyScenarioFilter(){
@@ -458,5 +491,6 @@ document.querySelectorAll('.expand').forEach(b=>{
 applyScenarioFilter();
 window.addEventListener('resize',refreshExpand);
 </script>
+<script data-goatcounter="https://101neu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
