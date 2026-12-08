@@ -6,40 +6,73 @@
 <title>通過シナリオ・所持ルルブ</title>
 <style>
 :root{
-  --bg:#14111f; --surface:#1f1b31; --surface2:#262040;
-  --line:#332e4f; --text:#f4efe3; --muted:#b6b0d1; --accent:#d3ab63;
+  --bg:#f6f3ec; --surface:#fffdf8; --surface-alt:#efe9db; --border:#ddd6c4;
+  --text:#2c2822; --dim:#6f6a5e; --gold:#d3ab63; --gold-text:#2a2113;
+  --shadow:0 1px 2px rgba(60,50,20,.06),0 4px 16px rgba(60,50,20,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#17151f; --surface:#221f30; --surface-alt:#2e2a45; --border:#3a3550;
+    --text:#f4efe3; --dim:#b6b0d1;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 16px rgba(0,0,0,.3);
+  }
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
-.wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
-.tabs{display:flex;gap:8px;margin-bottom:20px}
-.tab{flex:1;padding:11px 0;text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:14.5px;cursor:pointer}
-.tab.active{color:var(--text);border-color:var(--accent);font-weight:700;background:var(--surface2)}
-.head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.wrap{padding:16px 16px 56px}
+.tabs{display:flex;gap:6px;margin-bottom:20px}
+.tab{flex:1;padding:9px 2px;text-align:center;border-radius:10px;background:var(--surface);border:1px solid var(--border);color:var(--dim);font-size:13px;cursor:pointer;white-space:nowrap}
+.tab.active{background:var(--gold);border-color:var(--gold);color:var(--gold-text);font-weight:700}
+.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .head h2{font-size:19px;margin:0;font-weight:700}
-.head .total{font-size:13px;color:var(--muted)}
-select.sys{width:100%;padding:12px 14px;font-size:15px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:12px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b6b0d1' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;margin-bottom:12px}
-.filters{display:flex;gap:8px;margin-bottom:6px}
-.fchip{padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13.5px;cursor:pointer}
-.fchip.active{background:var(--accent);border-color:var(--accent);color:#221a0c;font-weight:700}
-.row{padding:14px 2px;border-bottom:1px solid var(--line)}
-.title{font-size:16.5px;font-weight:700;line-height:1.55}
+.head .total{font-size:12.5px;color:var(--dim)}
+.search{margin-left:auto;flex:1;min-width:160px;max-width:100%;position:relative}
+@media (min-width:640px){.search{max-width:288px}}
+.search input{width:100%;height:40px;padding:0 34px 0 34px;font-size:14px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;outline:none}
+.search input:focus{border-color:var(--gold)}
+.search .mag{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:14px;pointer-events:none}
+.search .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:none;border-radius:50%;background:transparent;color:var(--dim);font-size:15px;cursor:pointer;display:none}
+.frow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+select.sys{height:40px;flex:1 1 144px;max-width:100%;padding:0 32px 0 12px;font-size:14px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236f6a5e' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+@media (min-width:640px){select.sys{flex:0 0 176px}}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{height:32px;padding:0 14px;border-radius:999px;border:1px solid transparent;font-size:13px;font-weight:700;cursor:pointer}
+ul.card{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid transparent;border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+ul.card li.row{padding:10px 16px}
+ul.card li.row + li.row{border-top:1px solid var(--border)}
+.tline{display:flex;align-items:flex-start;gap:6px}
+.title{flex:1;font-size:16px;font-weight:700;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title.open{white-space:normal}
 .title a{color:var(--text);text-decoration:none}
 @media (hover:hover){.title a:hover{text-decoration:underline}}
-.sub{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;min-height:23px}
-.author{font-size:13px;color:var(--muted)}
-.chips{display:flex;gap:6px;flex-shrink:0}
-.chip{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap}
-.sys-mada{background:hsl(262,30%,27%);color:hsl(262,50%,85%)}
-.sys-coc6{background:hsl(160,28%,24%);color:hsl(160,45%,83%)}
-.sys-coc7{background:hsl(95,26%,25%);color:hsl(95,42%,84%)}
-.sys-sw{background:hsl(212,30%,27%);color:hsl(212,50%,85%)}
-.sys-emo{background:hsl(335,28%,28%);color:hsl(335,48%,86%)}
-.sys-st{background:hsl(32,30%,26%);color:hsl(32,50%,84%)}
-.sys-other{background:hsl(250,12%,30%);color:hsl(250,18%,84%)}
-.st-pass{background:#d8c491;color:#2a2113}
-.st-want{background:hsl(218,28%,33%);color:hsl(218,45%,86%)}
+.expand{display:none;width:28px;height:28px;flex-shrink:0;border:none;border-radius:8px;background:transparent;color:var(--dim);font-size:13px;cursor:pointer;padding:0}
+.expand.show{display:block}
+.sline{display:flex;align-items:center;gap:8px;margin-top:2px;font-size:12px;color:var(--dim)}
+.author{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:6px;flex-shrink:0;margin-left:auto}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
+.sys-mada{--cbg:hsl(262,30%,27%);--cfg:hsl(262,50%,85%)}
+.sys-coc6{--cbg:hsl(160,28%,24%);--cfg:hsl(160,45%,83%)}
+.sys-coc7{--cbg:hsl(95,26%,25%);--cfg:hsl(95,42%,84%)}
+.sys-sw{--cbg:hsl(212,30%,27%);--cfg:hsl(212,50%,85%)}
+.sys-emo{--cbg:hsl(335,28%,28%);--cfg:hsl(335,48%,86%)}
+.sys-st{--cbg:hsl(32,30%,26%);--cfg:hsl(32,50%,84%)}
+.sys-other{--cbg:hsl(250,12%,30%);--cfg:hsl(250,18%,84%)}
+.sys-all{--cbg:var(--gold);--cfg:var(--gold-text)}
+.chip[class*="sys-"]{background:var(--cbg);color:var(--cfg)}
+.st-pass{--cbg:#d8c491;--cfg:#2a2113;background:var(--cbg);color:var(--cfg)}
+.st-want{--cbg:hsl(218,28%,33%);--cfg:hsl(218,45%,86%);background:var(--cbg);color:var(--cfg)}
+.cat{background:var(--surface-alt);color:var(--text)}
+.fchip{background:color-mix(in srgb,var(--cbg) 13%,transparent);color:var(--cfg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cbg) 55%,transparent)}
+.fchip.active{background:var(--cbg);color:var(--cfg);box-shadow:none}
+.fchip.stf-pass{--cbg:#d8c491;--cfg:#2a2113}
+.fchip.stf-want{--cbg:hsl(218,28%,33%);--cfg:hsl(218,45%,86%)}
+.fchip.stf-all{--cbg:var(--gold);--cfg:var(--gold-text)}
 .hidden{display:none}
+@media (prefers-color-scheme: light){
+  .fchip{color:color-mix(in srgb,var(--cbg) 78%,#000)}
+  .fchip.active{color:var(--cfg)}
+}
 </style>
 </head>
 <body>
@@ -49,322 +82,359 @@ select.sys{width:100%;padding:12px 14px;font-size:15px;color:var(--text);backgro
 <div class="tab" id="tab-rulebooks">公開用ルルブ</div>
 </div>
 <div id="panel-scenarios">
-<div class="head"><h2>公開用シナリオ</h2><span class="total">全52件</span></div>
-<select class="sys" id="sys-scenarios"><option value="すべて">システム：すべて</option><option value="マダミス">システム：マダミス</option><option value="CoC6">システム：CoC6</option><option value="CoC7">システム：CoC7</option><option value="エモクロア">システム：エモクロア</option><option value="ストリテラ">システム：ストリテラ</option></select>
-<div class="filters">
-<button class="fchip active" data-filter="すべて">すべて</button>
-<button class="fchip" data-filter="通過">通過</button>
-<button class="fchip" data-filter="行きたい">行きたい</button>
+<div class="head"><h2>公開用シナリオ</h2><span class="total">全52件</span>
+<div class="search"><span class="mag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></span><input id="q" type="text" placeholder="検索"><button class="clear" id="qclear" aria-label="クリア">×</button></div>
 </div>
-<div id="list-scenarios">
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title">Psychic Children</div>
-<div class="sub"><span class="author">作：此花サクラ</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://prtimes.jp/main/html/rd/p/000000004.000088858.html" target="_blank" rel="noreferrer">バーガーミステリー 惨劇レシピと積層の狂気</a></div>
-<div class="sub"><span class="author">作：しばふ店長</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/4478359" target="_blank" rel="noreferrer">エンドロールは流れない</a></div>
-<div class="sub"><span class="author">作：さくべえの狼小屋</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/5854899" target="_blank" rel="noreferrer">奇巌渓の殺人</a></div>
-<div class="sub"><span class="author">作：うろん堂</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/8687192" target="_blank" rel="noreferrer">忘白喫茶</a></div>
-<div class="sub"><span class="author">作：緑翠堂</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC6">
-<div class="title"><a href="https://talto.cc/projects/ci34dte3OHn5hH7JERb_Q" target="_blank" rel="noreferrer">████が消えた夏</a></div>
-<div class="sub"><span class="author">作：mutuu gaming事務局</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC6">
-<div class="title"><a href="https://booth.pm/ja/items/2474782" target="_blank" rel="noreferrer">少女庭園</a></div>
-<div class="sub"><span class="author">作：sweet-hell</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://www.amiami.jp/top/detail/detail?scode=TOY-017453" target="_blank" rel="noreferrer">腐草館からの招待状 マーダー☆ミステリー ～探偵・斑目瑞男の事件簿～</a></div>
-<div class="sub"><span class="author">作：アークライト</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC6">
-<div class="title"><a href="https://iatep.iachara.com/events/hajashinkyo" target="_blank" rel="noreferrer">破邪神鏡</a></div>
-<div class="sub"><span class="author"></span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC6">
-<div class="title"><a href="https://realdgame.jp/s/cthulhu/" target="_blank" rel="noreferrer">狂気の山脈からの脱出</a></div>
-<div class="sub"><span class="author">作：SCRAP</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://note.com/hachinose_pro/n/n78171dbf2634" target="_blank" rel="noreferrer">今宵、死神は踊る</a></div>
-<div class="sub"><span class="author">作：ハチノセプロジェクト</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC7">
-<div class="title"><a href="https://www.chaosium.com/blogweareallus-download-the-lightless-beacon-for-call-of-cthulhu-in-remembrance-of-greg-stafford/?setCurrencyId=7" target="_blank" rel="noreferrer">The Lightless Beacon</a></div>
-<div class="sub"><span class="author">作：Leigh Carr／Lynne Hardy</span><span class="chips"><span class="chip sys-coc7">CoC7</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/2935586" target="_blank" rel="noreferrer">絆の永逝</a></div>
-<div class="sub"><span class="author">作：『非』日常体験</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="ストリテラ">
-<div class="title"><a href="https://www.kadokawa.co.jp/product/322111001029/" target="_blank" rel="noreferrer">DoomShare</a></div>
-<div class="sub"><span class="author">作：瀧里フユ／どらこにあん</span><span class="chips"><span class="chip sys-st">ストリテラ</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/6045163" target="_blank" rel="noreferrer">蟲毒殺人事件</a></div>
-<div class="sub"><span class="author">作：グループSNE</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://sne-ec.com/2021/12/03/m014-01/" target="_blank" rel="noreferrer">奇想、アムネジア</a></div>
-<div class="sub"><span class="author">作：グループSNE</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/6045156" target="_blank" rel="noreferrer">スパイは踊る</a></div>
-<div class="sub"><span class="author">作：グループSNE</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://www.groupsne.co.jp/products/bg/mpb/mpb02.html" target="_blank" rel="noreferrer">何度だって青い月に火を灯した</a></div>
-<div class="sub"><span class="author">作：グループSNE/cosaic</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC6">
-<div class="title"><a href="https://booth.pm/ja/items/2509820" target="_blank" rel="noreferrer">ムーンエラーアウトサイダー</a></div>
-<div class="sub"><span class="author">作：鶏舎</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="エモクロア">
-<div class="title"><a href="https://booth.pm/ja/items/6133715" target="_blank" rel="noreferrer">傷跡の魔法少女</a></div>
-<div class="sub"><span class="author">作：クロウリーの雑貨屋</span><span class="chips"><span class="chip sys-emo">エモクロア</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC6">
-<div class="title">ハロー、ヴィータ</div>
-<div class="sub"><span class="author"></span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/3267475" target="_blank" rel="noreferrer">天使のエルと時計じかけの国</a></div>
-<div class="sub"><span class="author">作：とりえもすたぶ</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://www.yodobashi.com/product/100000001005670188/" target="_blank" rel="noreferrer">河辺の夜の夢</a></div>
-<div class="sub"><span class="author">作：グループSNE</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://hiroyuuuu.booth.pm/items/6292215" target="_blank" rel="noreferrer">そらとくじらのエンゲ</a></div>
-<div class="sub"><span class="author">作：イバラユーギ×ひろゆ～プロジェクト</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC6">
-<div class="title"><a href="https://www.gamemarket.jp/game/181303" target="_blank" rel="noreferrer">ホテルアンデルセンへようこそ</a></div>
-<div class="sub"><span class="author">作：臓器売買</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC6">
-<div class="title"><a href="https://booth.pm/ja/items/3930583" target="_blank" rel="noreferrer">K県警K課</a></div>
-<div class="sub"><span class="author">作：ゴムヤボシ</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC6">
-<div class="title"><a href="https://tamagodx1414.booth.pm/items/3305563" target="_blank" rel="noreferrer">サイレン清掃会社</a></div>
-<div class="sub"><span class="author">作：あんどう本舗</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/3481351" target="_blank" rel="noreferrer">春は枯れ再び廻る</a></div>
-<div class="sub"><span class="author">作：群青文庫</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://www.yodobashi.com/product/100000001008449436/" target="_blank" rel="noreferrer">因習村の極光</a></div>
-<div class="sub"><span class="author">作：グループSNE/cosaic</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC6">
-<div class="title"><a href="https://organtrade.booth.pm/items/2479699" target="_blank" rel="noreferrer">不 辜 の サ ァ カ ス ナ イ フ ノ モ ツ レ</a></div>
-<div class="sub"><span class="author">作：臓器売買</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/3618368" target="_blank" rel="noreferrer">蒸気の街には薔薇が咲く</a></div>
-<div class="sub"><span class="author">作：ミヴの飛ばない飛行船</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC6">
-<div class="title"><a href="https://booth.pm/ja/items/2086541" target="_blank" rel="noreferrer">花冷えに亡く季節</a></div>
-<div class="sub"><span class="author">作：幽霊文庫</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/5272944" target="_blank" rel="noreferrer">ムーンな方々</a></div>
-<div class="sub"><span class="author">作：腐葉堂</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/5056376" target="_blank" rel="noreferrer">ほしのおと</a></div>
-<div class="sub"><span class="author">作：イバラユーギ×ひろゆ～プロジェクト</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/3324216" target="_blank" rel="noreferrer">アリスインロストワンダーランド</a></div>
-<div class="sub"><span class="author">作：XXXXXXXXXX - Xtend</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/2692345" target="_blank" rel="noreferrer">黒曜旅館殺人事件</a></div>
-<div class="sub"><span class="author">作：エネ彦</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/7506955" target="_blank" rel="noreferrer">怪鳥は深き嘆きの果てに</a></div>
-<div class="sub"><span class="author">作：さくべえの狼小屋</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC6">
-<div class="title"><a href="https://booth.pm/ja/items/2108125" target="_blank" rel="noreferrer">ソープスクール</a></div>
-<div class="sub"><span class="author">作：ねこずし卓</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC6">
-<div class="title"><a href="https://kjohnny.booth.pm/items/8948902" target="_blank" rel="noreferrer">誰がロックを殺すのか</a></div>
-<div class="sub"><span class="author">作：カクガリスタイル</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/3253783" target="_blank" rel="noreferrer">ブルークロスの純愛</a></div>
-<div class="sub"><span class="author">作：Frog Studio</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/2316692" target="_blank" rel="noreferrer">宇宙船ニル・ノート号の残響</a></div>
-<div class="sub"><span class="author">作：とりえもすたぶ</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC6">
-<div class="title"><a href="https://booth.pm/ja/items/4722701" target="_blank" rel="noreferrer">神話と信仰～神々と人の今まで～</a></div>
-<div class="sub"><span class="author">作：まつげ屋</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/4912594" target="_blank" rel="noreferrer">割れた鏡の断片</a></div>
-<div class="sub"><span class="author">作：クロウリーの雑貨屋</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://www.amazon.co.jp/%E3%82%A2%E3%82%B9%E3%83%88%E3%83%AA%E3%82%A2%E3%81%AE%E8%A1%A8%E5%BE%B4-%E2%94%80%E5%90%8D%E6%8E%A2%E5%81%B5%E3%82%A2%E3%83%AB%E3%83%95%E3%82%A3%E3%83%BC%E6%9C%80%E5%BE%8C%E3%81%AE%E4%BA%8B%E4%BB%B6%E2%94%80-%E3%83%90%E3%83%A9%E3%82%A8%E3%83%86%E3%82%A3-%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%88/dp/4049150425" target="_blank" rel="noreferrer">アストリアの表徴</a></div>
-<div class="sub"><span class="author"></span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/1895555" target="_blank" rel="noreferrer">少年少女Aの独白</a></div>
-<div class="sub"><span class="author">作：『非』日常体験</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://shop.yellowsubmarine.co.jp/products/detail/85448" target="_blank" rel="noreferrer">最果亭の災禍</a></div>
-<div class="sub"><span class="author">作：グループSNE/cosaic</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC6">
-<div class="title"><a href="https://abebenn.booth.pm/items/3471143" target="_blank" rel="noreferrer">樹海の悪霊マンション</a></div>
-<div class="sub"><span class="author">作：狸喜堂</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://puniusahonpo.booth.pm/items/4326149" target="_blank" rel="noreferrer">彼岸花の向こう側に</a></div>
-<div class="sub"><span class="author">作：プニうさぎ本舗</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC6">
-<div class="title"><a href="https://booth.pm/ja/items/1071516" target="_blank" rel="noreferrer">狂気山脈 ～邪神の山嶺～</a></div>
-<div class="sub"><span class="author">作：FORESTLIMIT Shop</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="マダミス">
-<div class="title"><a href="https://booth.pm/ja/items/4286417" target="_blank" rel="noreferrer">ハムレット殺人事件</a></div>
-<div class="sub"><span class="author">作：セカンドステラ</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="通過" data-system="CoC6">
-<div class="title"><a href="https://booth.pm/ja/items/4568393" target="_blank" rel="noreferrer">彼方からの君に捧ぐ</a></div>
-<div class="sub"><span class="author">作：Sapphire Geek</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
-</div>
-<div class="row" data-status="行きたい" data-system="マダミス">
-<div class="title"><a href="https://hiroyuuuu.booth.pm/items/8160351" target="_blank" rel="noreferrer">その鉄のガラクタいわく</a></div>
-<div class="sub"><span class="author">作：イバラユーギ×ひろゆ～プロジェクト</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-want">行きたい</span></span></div>
+<div class="frow">
+<select class="sys" id="sys-scenarios"><option value="すべて">システム：すべて</option><option value="CoC6">システム：CoC6</option><option value="CoC7">システム：CoC7</option><option value="マダミス">システム：マダミス</option><option value="ストリテラ">システム：ストリテラ</option><option value="エモクロア">システム：エモクロア</option></select>
+<div class="chipset" role="radiogroup">
+<button class="fchip stf-all" data-status="すべて">すべて</button>
+<button class="fchip stf-pass active" data-status="通過">通過</button>
+<button class="fchip stf-want" data-status="行きたい">行きたい</button>
 </div>
 </div>
+<ul class="card" id="list-scenarios">
+<li class="row" data-status="通過" data-system="マダミス" data-search="psychic children 此花サクラ マダミス">
+<div class="tline"><span class="title">Psychic Children</span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：此花サクラ</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="バーガーミステリー 惨劇レシピと積層の狂気 しばふ店長 マダミス">
+<div class="tline"><span class="title"><a href="https://prtimes.jp/main/html/rd/p/000000004.000088858.html" target="_blank" rel="noreferrer">バーガーミステリー 惨劇レシピと積層の狂気</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：しばふ店長</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="エンドロールは流れない さくべえの狼小屋 マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/4478359" target="_blank" rel="noreferrer">エンドロールは流れない</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：さくべえの狼小屋</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="奇巌渓の殺人 うろん堂 マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/5854899" target="_blank" rel="noreferrer">奇巌渓の殺人</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：うろん堂</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="忘白喫茶 緑翠堂 マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/8687192" target="_blank" rel="noreferrer">忘白喫茶</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：緑翠堂</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC6" data-search="████が消えた夏 mutuu gaming事務局 coc6">
+<div class="tline"><span class="title"><a href="https://talto.cc/projects/ci34dte3OHn5hH7JERb_Q" target="_blank" rel="noreferrer">████が消えた夏</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：mutuu gaming事務局</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC6" data-search="少女庭園 sweet-hell coc6">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/2474782" target="_blank" rel="noreferrer">少女庭園</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：sweet-hell</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="腐草館からの招待状 マーダー☆ミステリー ～探偵・斑目瑞男の事件簿～ アークライト マダミス">
+<div class="tline"><span class="title"><a href="https://www.amiami.jp/top/detail/detail?scode=TOY-017453" target="_blank" rel="noreferrer">腐草館からの招待状 マーダー☆ミステリー ～探偵・斑目瑞男の事件簿～</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：アークライト</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC6" data-search="破邪神鏡  coc6">
+<div class="tline"><span class="title"><a href="https://iatep.iachara.com/events/hajashinkyo" target="_blank" rel="noreferrer">破邪神鏡</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC6" data-search="狂気の山脈からの脱出 scrap coc6">
+<div class="tline"><span class="title"><a href="https://realdgame.jp/s/cthulhu/" target="_blank" rel="noreferrer">狂気の山脈からの脱出</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：SCRAP</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="今宵、死神は踊る ハチノセプロジェクト マダミス">
+<div class="tline"><span class="title"><a href="https://note.com/hachinose_pro/n/n78171dbf2634" target="_blank" rel="noreferrer">今宵、死神は踊る</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：ハチノセプロジェクト</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC7" data-search="the lightless beacon leigh carr／lynne hardy coc7">
+<div class="tline"><span class="title"><a href="https://www.chaosium.com/blogweareallus-download-the-lightless-beacon-for-call-of-cthulhu-in-remembrance-of-greg-stafford/?setCurrencyId=7" target="_blank" rel="noreferrer">The Lightless Beacon</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：Leigh Carr／Lynne Hardy</span><span class="chips"><span class="chip sys-coc7">CoC7</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="絆の永逝 『非』日常体験 マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/2935586" target="_blank" rel="noreferrer">絆の永逝</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：『非』日常体験</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="ストリテラ" data-search="doomshare 瀧里フユ／どらこにあん ストリテラ">
+<div class="tline"><span class="title"><a href="https://www.kadokawa.co.jp/product/322111001029/" target="_blank" rel="noreferrer">DoomShare</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：瀧里フユ／どらこにあん</span><span class="chips"><span class="chip sys-st">ストリテラ</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="蟲毒殺人事件 グループsne マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/6045163" target="_blank" rel="noreferrer">蟲毒殺人事件</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：グループSNE</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="奇想、アムネジア グループsne マダミス">
+<div class="tline"><span class="title"><a href="https://sne-ec.com/2021/12/03/m014-01/" target="_blank" rel="noreferrer">奇想、アムネジア</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：グループSNE</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="スパイは踊る グループsne マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/6045156" target="_blank" rel="noreferrer">スパイは踊る</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：グループSNE</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="何度だって青い月に火を灯した グループsne/cosaic マダミス">
+<div class="tline"><span class="title"><a href="https://www.groupsne.co.jp/products/bg/mpb/mpb02.html" target="_blank" rel="noreferrer">何度だって青い月に火を灯した</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：グループSNE/cosaic</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC6" data-search="ムーンエラーアウトサイダー 鶏舎 coc6">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/2509820" target="_blank" rel="noreferrer">ムーンエラーアウトサイダー</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：鶏舎</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="エモクロア" data-search="傷跡の魔法少女 クロウリーの雑貨屋 エモクロア">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/6133715" target="_blank" rel="noreferrer">傷跡の魔法少女</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：クロウリーの雑貨屋</span><span class="chips"><span class="chip sys-emo">エモクロア</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC6" data-search="ハロー、ヴィータ  coc6">
+<div class="tline"><span class="title">ハロー、ヴィータ</span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="天使のエルと時計じかけの国 とりえもすたぶ マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/3267475" target="_blank" rel="noreferrer">天使のエルと時計じかけの国</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：とりえもすたぶ</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="河辺の夜の夢 グループsne マダミス">
+<div class="tline"><span class="title"><a href="https://www.yodobashi.com/product/100000001005670188/" target="_blank" rel="noreferrer">河辺の夜の夢</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：グループSNE</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="そらとくじらのエンゲ イバラユーギ×ひろゆ～プロジェクト マダミス">
+<div class="tline"><span class="title"><a href="https://hiroyuuuu.booth.pm/items/6292215" target="_blank" rel="noreferrer">そらとくじらのエンゲ</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：イバラユーギ×ひろゆ～プロジェクト</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC6" data-search="ホテルアンデルセンへようこそ 臓器売買 coc6">
+<div class="tline"><span class="title"><a href="https://www.gamemarket.jp/game/181303" target="_blank" rel="noreferrer">ホテルアンデルセンへようこそ</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：臓器売買</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC6" data-search="k県警k課 ゴムヤボシ coc6">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/3930583" target="_blank" rel="noreferrer">K県警K課</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：ゴムヤボシ</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC6" data-search="サイレン清掃会社 あんどう本舗 coc6">
+<div class="tline"><span class="title"><a href="https://tamagodx1414.booth.pm/items/3305563" target="_blank" rel="noreferrer">サイレン清掃会社</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：あんどう本舗</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="春は枯れ再び廻る 群青文庫 マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/3481351" target="_blank" rel="noreferrer">春は枯れ再び廻る</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：群青文庫</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="因習村の極光 グループsne/cosaic マダミス">
+<div class="tline"><span class="title"><a href="https://www.yodobashi.com/product/100000001008449436/" target="_blank" rel="noreferrer">因習村の極光</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：グループSNE/cosaic</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC6" data-search="不 辜 の サ ァ カ ス ナ イ フ ノ モ ツ レ 臓器売買 coc6">
+<div class="tline"><span class="title"><a href="https://organtrade.booth.pm/items/2479699" target="_blank" rel="noreferrer">不 辜 の サ ァ カ ス ナ イ フ ノ モ ツ レ</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：臓器売買</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="蒸気の街には薔薇が咲く ミヴの飛ばない飛行船 マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/3618368" target="_blank" rel="noreferrer">蒸気の街には薔薇が咲く</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：ミヴの飛ばない飛行船</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC6" data-search="花冷えに亡く季節 幽霊文庫 coc6">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/2086541" target="_blank" rel="noreferrer">花冷えに亡く季節</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：幽霊文庫</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="ムーンな方々 腐葉堂 マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/5272944" target="_blank" rel="noreferrer">ムーンな方々</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：腐葉堂</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="ほしのおと イバラユーギ×ひろゆ～プロジェクト マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/5056376" target="_blank" rel="noreferrer">ほしのおと</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：イバラユーギ×ひろゆ～プロジェクト</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="アリスインロストワンダーランド xxxxxxxxxx - xtend マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/3324216" target="_blank" rel="noreferrer">アリスインロストワンダーランド</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：XXXXXXXXXX - Xtend</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="黒曜旅館殺人事件 エネ彦 マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/2692345" target="_blank" rel="noreferrer">黒曜旅館殺人事件</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：エネ彦</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="怪鳥は深き嘆きの果てに さくべえの狼小屋 マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/7506955" target="_blank" rel="noreferrer">怪鳥は深き嘆きの果てに</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：さくべえの狼小屋</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC6" data-search="ソープスクール ねこずし卓 coc6">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/2108125" target="_blank" rel="noreferrer">ソープスクール</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：ねこずし卓</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC6" data-search="誰がロックを殺すのか カクガリスタイル coc6">
+<div class="tline"><span class="title"><a href="https://kjohnny.booth.pm/items/8948902" target="_blank" rel="noreferrer">誰がロックを殺すのか</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：カクガリスタイル</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="ブルークロスの純愛 frog studio マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/3253783" target="_blank" rel="noreferrer">ブルークロスの純愛</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：Frog Studio</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="宇宙船ニル・ノート号の残響 とりえもすたぶ マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/2316692" target="_blank" rel="noreferrer">宇宙船ニル・ノート号の残響</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：とりえもすたぶ</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC6" data-search="神話と信仰～神々と人の今まで～ まつげ屋 coc6">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/4722701" target="_blank" rel="noreferrer">神話と信仰～神々と人の今まで～</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：まつげ屋</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="割れた鏡の断片 クロウリーの雑貨屋 マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/4912594" target="_blank" rel="noreferrer">割れた鏡の断片</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：クロウリーの雑貨屋</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="アストリアの表徴  マダミス">
+<div class="tline"><span class="title"><a href="https://www.amazon.co.jp/%E3%82%A2%E3%82%B9%E3%83%88%E3%83%AA%E3%82%A2%E3%81%AE%E8%A1%A8%E5%BE%B4-%E2%94%80%E5%90%8D%E6%8E%A2%E5%81%B5%E3%82%A2%E3%83%AB%E3%83%95%E3%82%A3%E3%83%BC%E6%9C%80%E5%BE%8C%E3%81%AE%E4%BA%8B%E4%BB%B6%E2%94%80-%E3%83%90%E3%83%A9%E3%82%A8%E3%83%86%E3%82%A3-%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%88/dp/4049150425" target="_blank" rel="noreferrer">アストリアの表徴</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="少年少女aの独白 『非』日常体験 マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/1895555" target="_blank" rel="noreferrer">少年少女Aの独白</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：『非』日常体験</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="最果亭の災禍 グループsne/cosaic マダミス">
+<div class="tline"><span class="title"><a href="https://shop.yellowsubmarine.co.jp/products/detail/85448" target="_blank" rel="noreferrer">最果亭の災禍</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：グループSNE/cosaic</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC6" data-search="樹海の悪霊マンション 狸喜堂 coc6">
+<div class="tline"><span class="title"><a href="https://abebenn.booth.pm/items/3471143" target="_blank" rel="noreferrer">樹海の悪霊マンション</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：狸喜堂</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="彼岸花の向こう側に プニうさぎ本舗 マダミス">
+<div class="tline"><span class="title"><a href="https://puniusahonpo.booth.pm/items/4326149" target="_blank" rel="noreferrer">彼岸花の向こう側に</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：プニうさぎ本舗</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC6" data-search="狂気山脈 ～邪神の山嶺～ forestlimit shop coc6">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/1071516" target="_blank" rel="noreferrer">狂気山脈 ～邪神の山嶺～</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：FORESTLIMIT Shop</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="マダミス" data-search="ハムレット殺人事件 セカンドステラ マダミス">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/4286417" target="_blank" rel="noreferrer">ハムレット殺人事件</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：セカンドステラ</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="通過" data-system="CoC6" data-search="彼方からの君に捧ぐ sapphire geek coc6">
+<div class="tline"><span class="title"><a href="https://booth.pm/ja/items/4568393" target="_blank" rel="noreferrer">彼方からの君に捧ぐ</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：Sapphire Geek</span><span class="chips"><span class="chip sys-coc6">CoC6</span><span class="chip st-pass">通過</span></span></div>
+</li>
+<li class="row" data-status="行きたい" data-system="マダミス" data-search="その鉄のガラクタいわく イバラユーギ×ひろゆ～プロジェクト マダミス">
+<div class="tline"><span class="title"><a href="https://hiroyuuuu.booth.pm/items/8160351" target="_blank" rel="noreferrer">その鉄のガラクタいわく</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">作：イバラユーギ×ひろゆ～プロジェクト</span><span class="chips"><span class="chip sys-mada">マダミス</span><span class="chip st-want">行きたい</span></span></div>
+</li>
+</ul>
 </div>
 <div id="panel-rulebooks" class="hidden">
 <div class="head"><h2>公開用ルルブ</h2><span class="total">全16件</span></div>
-<select class="sys" id="sys-rulebooks"><option value="すべて">システム：すべて</option><option value="SW2.5">システム：SW2.5</option><option value="CoC6">システム：CoC6</option><option value="その他">システム：その他</option></select>
-<div id="list-rulebooks">
-<div class="row" data-system="CoC6">
-<div class="title"><a href="https://store.kadokawa.co.jp/shop/g/g301401001110/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG ルールブック（第6版）</a></div>
-<div class="sub"><span class="author">ルールブック</span><span class="chips"><span class="chip sys-coc6">CoC6</span></span></div>
-</div>
-<div class="row" data-system="CoC6">
-<div class="title"><a href="https://store.kadokawa.co.jp/shop/g/g200906000348/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG クトゥルフ2010</a></div>
-<div class="sub"><span class="author">サプリメント</span><span class="chips"><span class="chip sys-coc6">CoC6</span></span></div>
-</div>
-<div class="row" data-system="CoC6">
-<div class="title"><a href="https://store.kadokawa.co.jp/shop/g/g301506000920/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG クトゥルフ2015</a></div>
-<div class="sub"><span class="author">サプリメント</span><span class="chips"><span class="chip sys-coc6">CoC6</span></span></div>
-</div>
-<div class="row" data-system="CoC6">
-<div class="title"><a href="https://store.kadokawa.co.jp/shop/g/g321606000574/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG クトゥルフ神話怪物図鑑</a></div>
-<div class="sub"><span class="author">サプリメント</span><span class="chips"><span class="chip sys-coc6">CoC6</span></span></div>
-</div>
-<div class="row" data-system="CoC6">
-<div class="title"><a href="https://store.kadokawa.co.jp/shop/g/g301404001243/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG マレウス・モンストロルム</a></div>
-<div class="sub"><span class="author">サプリメント</span><span class="chips"><span class="chip sys-coc6">CoC6</span></span></div>
-</div>
-<div class="row" data-system="CoC6">
-<div class="title"><a href="https://store.kadokawa.co.jp/shop/g/g201208000197/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG クトゥルフカルト・ナウ</a></div>
-<div class="sub"><span class="author">サプリメント</span><span class="chips"><span class="chip sys-coc6">CoC6</span></span></div>
-</div>
-<div class="row" data-system="SW2.5">
-<div class="title"><a href="https://store.kadokawa.co.jp/shop/g/g321803001658/" target="_blank" rel="noreferrer">ソード・ワールド2.5 ルールブックIII</a></div>
-<div class="sub"><span class="author">ルールブック</span><span class="chips"><span class="chip sys-sw">SW2.5</span></span></div>
-</div>
-<div class="row" data-system="SW2.5">
-<div class="title"><a href="https://store.kadokawa.co.jp/shop/g/g322106000759/" target="_blank" rel="noreferrer">SW2.5サプリメント メイガスアーツ</a></div>
-<div class="sub"><span class="author">サプリメント</span><span class="chips"><span class="chip sys-sw">SW2.5</span></span></div>
-</div>
-<div class="row" data-system="SW2.5">
-<div class="title"><a href="https://store.kadokawa.co.jp/shop/g/g322206000405/" target="_blank" rel="noreferrer">SW2.5サプリメント バトルマスタリー</a></div>
-<div class="sub"><span class="author">サプリメント</span><span class="chips"><span class="chip sys-sw">SW2.5</span></span></div>
-</div>
-<div class="row" data-system="SW2.5">
-<div class="title"><a href="https://store.kadokawa.co.jp/shop/g/g322306001266/" target="_blank" rel="noreferrer">SW2.5サプリメント ラクシアライフ</a></div>
-<div class="sub"><span class="author">サプリメント</span><span class="chips"><span class="chip sys-sw">SW2.5</span></span></div>
-</div>
-<div class="row" data-system="SW2.5">
-<div class="title"><a href="https://store.kadokawa.co.jp/shop/g/g322503000881/" target="_blank" rel="noreferrer">SW2.5スタートガイド 盗掘の谷ソラーグ</a></div>
-<div class="sub"><span class="author">スタートガイド</span><span class="chips"><span class="chip sys-sw">SW2.5</span></span></div>
-</div>
-<div class="row" data-system="SW2.5">
-<div class="title"><a href="https://store.kadokawa.co.jp/shop/g/g322303001923/" target="_blank" rel="noreferrer">SW2.5サプリメント アーケインレリック</a></div>
-<div class="sub"><span class="author">サプリメント</span><span class="chips"><span class="chip sys-sw">SW2.5</span></span></div>
-</div>
-<div class="row" data-system="その他">
-<div class="title"><a href="https://shop.yellowsubmarine.co.jp/products/detail/85372" target="_blank" rel="noreferrer">Cyberpunk R.E.D.</a></div>
-<div class="sub"><span class="author">ルールブック</span><span class="chips"><span class="chip sys-other">その他</span></span></div>
-</div>
-<div class="row" data-system="SW2.5">
-<div class="title"><a href="https://store.kadokawa.co.jp/shop/g/g321906000805/" target="_blank" rel="noreferrer">SW2.5サプリメント エピックトレジャリー</a></div>
-<div class="sub"><span class="author">サプリメント</span><span class="chips"><span class="chip sys-sw">SW2.5</span></span></div>
-</div>
-<div class="row" data-system="SW2.5">
-<div class="title"><a href="https://store.kadokawa.co.jp/shop/g/g321803001657/" target="_blank" rel="noreferrer">ソード・ワールド2.5 ルールブックII</a></div>
-<div class="sub"><span class="author">ルールブック</span><span class="chips"><span class="chip sys-sw">SW2.5</span></span></div>
-</div>
-<div class="row" data-system="SW2.5">
-<div class="title"><a href="https://www.kadokawa.co.jp/product/321803001653/" target="_blank" rel="noreferrer">ソード・ワールド2.5 ルールブックI</a></div>
-<div class="sub"><span class="author">ルールブック</span><span class="chips"><span class="chip sys-sw">SW2.5</span></span></div>
+<div class="frow">
+<div class="chipset" role="radiogroup">
+<button class="fchip sys-all active" data-rsys="すべて">すべて</button><button class="fchip sys-coc6" data-rsys="CoC6">CoC6</button><button class="fchip sys-sw" data-rsys="SW2.5">SW2.5</button><button class="fchip sys-other" data-rsys="その他">その他</button>
 </div>
 </div>
+<ul class="card" id="list-rulebooks">
+<li class="row" data-system="CoC6">
+<div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g301401001110/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG ルールブック（第6版）</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">CoC6</span><span class="chips"><span class="chip cat">ルールブック</span></span></div>
+</li>
+<li class="row" data-system="CoC6">
+<div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g200906000348/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG クトゥルフ2010</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">CoC6</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+</li>
+<li class="row" data-system="CoC6">
+<div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g301506000920/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG クトゥルフ2015</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">CoC6</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+</li>
+<li class="row" data-system="CoC6">
+<div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g321606000574/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG クトゥルフ神話怪物図鑑</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">CoC6</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+</li>
+<li class="row" data-system="CoC6">
+<div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g301404001243/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG マレウス・モンストロルム</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">CoC6</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+</li>
+<li class="row" data-system="CoC6">
+<div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g201208000197/" target="_blank" rel="noreferrer">クトゥルフ神話TRPG クトゥルフカルト・ナウ</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">CoC6</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+</li>
+<li class="row" data-system="SW2.5">
+<div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g321803001658/" target="_blank" rel="noreferrer">ソード・ワールド2.5 ルールブックIII</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">ルールブック</span></span></div>
+</li>
+<li class="row" data-system="SW2.5">
+<div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g322106000759/" target="_blank" rel="noreferrer">SW2.5サプリメント メイガスアーツ</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+</li>
+<li class="row" data-system="SW2.5">
+<div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g322206000405/" target="_blank" rel="noreferrer">SW2.5サプリメント バトルマスタリー</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+</li>
+<li class="row" data-system="SW2.5">
+<div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g322306001266/" target="_blank" rel="noreferrer">SW2.5サプリメント ラクシアライフ</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+</li>
+<li class="row" data-system="SW2.5">
+<div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g322503000881/" target="_blank" rel="noreferrer">SW2.5スタートガイド 盗掘の谷ソラーグ</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">スタートガイド</span></span></div>
+</li>
+<li class="row" data-system="SW2.5">
+<div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g322303001923/" target="_blank" rel="noreferrer">SW2.5サプリメント アーケインレリック</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+</li>
+<li class="row" data-system="その他">
+<div class="tline"><span class="title"><a href="https://shop.yellowsubmarine.co.jp/products/detail/85372" target="_blank" rel="noreferrer">Cyberpunk R.E.D.</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">その他</span><span class="chips"><span class="chip cat">ルールブック</span></span></div>
+</li>
+<li class="row" data-system="SW2.5">
+<div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g321906000805/" target="_blank" rel="noreferrer">SW2.5サプリメント エピックトレジャリー</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">サプリメント</span></span></div>
+</li>
+<li class="row" data-system="SW2.5">
+<div class="tline"><span class="title"><a href="https://store.kadokawa.co.jp/shop/g/g321803001657/" target="_blank" rel="noreferrer">ソード・ワールド2.5 ルールブックII</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">ルールブック</span></span></div>
+</li>
+<li class="row" data-system="SW2.5">
+<div class="tline"><span class="title"><a href="https://www.kadokawa.co.jp/product/321803001653/" target="_blank" rel="noreferrer">ソード・ワールド2.5 ルールブックI</a></span><button class="expand" aria-label="全文表示">▽</button></div>
+<div class="sline"><span class="author">SW2.5</span><span class="chips"><span class="chip cat">ルールブック</span></span></div>
+</li>
+</ul>
 </div>
 </div>
 <script>
 const ts=document.getElementById('tab-scenarios'),tr=document.getElementById('tab-rulebooks');
 const ps=document.getElementById('panel-scenarios'),pr=document.getElementById('panel-rulebooks');
-ts.onclick=()=>{ts.classList.add('active');tr.classList.remove('active');ps.classList.remove('hidden');pr.classList.add('hidden')};
-tr.onclick=()=>{tr.classList.add('active');ts.classList.remove('active');pr.classList.remove('hidden');ps.classList.add('hidden')};
-let curStatus='すべて';
+ts.onclick=()=>{ts.classList.add('active');tr.classList.remove('active');ps.classList.remove('hidden');pr.classList.add('hidden');refreshExpand()};
+tr.onclick=()=>{tr.classList.add('active');ts.classList.remove('active');pr.classList.remove('hidden');ps.classList.add('hidden');refreshExpand()};
+let curStatus='通過';
+const q=document.getElementById('q'), qc=document.getElementById('qclear');
 function applyScenarioFilter(){
   const sys=document.getElementById('sys-scenarios').value;
+  const word=q.value.trim().toLowerCase();
   document.querySelectorAll('#list-scenarios .row').forEach(r=>{
-    const okS=(curStatus==='すべて'||r.dataset.status===curStatus);
-    const okY=(sys==='すべて'||r.dataset.system===sys);
-    r.style.display=(okS&&okY)?'':'none';
+    const ok=(curStatus==='すべて'||r.dataset.status===curStatus)
+      &&(sys==='すべて'||r.dataset.system===sys)
+      &&(!word||r.dataset.search.includes(word));
+    r.style.display=ok?'':'none';
   });
+  qc.style.display=q.value?'block':'none';
+  refreshExpand();
 }
-document.querySelectorAll('.fchip').forEach(b=>{
+q.addEventListener('input',applyScenarioFilter);
+qc.onclick=()=>{q.value='';applyScenarioFilter()};
+document.querySelectorAll('[data-status]').forEach(b=>{
   b.onclick=()=>{
-    document.querySelectorAll('.fchip').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active'); curStatus=b.dataset.filter; applyScenarioFilter();
+    document.querySelectorAll('[data-status]').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); curStatus=b.dataset.status; applyScenarioFilter();
   };
 });
 document.getElementById('sys-scenarios').onchange=applyScenarioFilter;
-document.getElementById('sys-rulebooks').onchange=e=>{
-  const sys=e.target.value;
-  document.querySelectorAll('#list-rulebooks .row').forEach(r=>{
-    r.style.display=(sys==='すべて'||r.dataset.system===sys)?'':'none';
+document.querySelectorAll('[data-rsys]').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('[data-rsys]').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const sys=b.dataset.rsys;
+    document.querySelectorAll('#list-rulebooks .row').forEach(r=>{
+      r.style.display=(sys==='すべて'||r.dataset.system===sys)?'':'none';
+    });
+    refreshExpand();
+  };
+});
+function refreshExpand(){
+  document.querySelectorAll('.row').forEach(r=>{
+    if(r.style.display==='none')return;
+    const t=r.querySelector('.title'), b=r.querySelector('.expand');
+    t.classList.remove('open'); b.textContent='▽';
+    b.classList.toggle('show', t.scrollWidth>t.clientWidth+1);
   });
-};
+}
+document.querySelectorAll('.expand').forEach(b=>{
+  b.onclick=()=>{
+    const t=b.parentElement.querySelector('.title');
+    const open=t.classList.toggle('open');
+    b.textContent=open?'△':'▽';
+  };
+});
+applyScenarioFilter();
+window.addEventListener('resize',refreshExpand);
 </script>
 </body>
 </html>
